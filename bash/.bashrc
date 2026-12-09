@@ -141,3 +141,17 @@ export PATH=/home/skydogzz/.opencode/bin:$PATH
 export PATH="$PATH:$HOME/go/bin"
 . "$HOME/.cargo/env"
 export PATH="$PATH:$HOME/bin"
+
+# Automatic tool installation
+[ -f "$HOME/.config/shell/tools.sh" ] &&
+    . "$HOME/.config/shell/tools.sh"
+
+# Atuin
+if command -v atuin >/dev/null 2>&1; then
+    eval "$(atuin init bash)"
+fi
+
+# Starship
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
+fi

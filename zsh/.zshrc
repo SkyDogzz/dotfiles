@@ -55,6 +55,20 @@ alias grep='grep --color=auto'
 
 alias stow-all="$DOTFILES_ROOT/scripts/stow-all"
 
+# Automatic tool installation
+[ -f "$HOME/.config/shell/tools.sh" ] &&
+    . "$HOME/.config/shell/tools.sh"
+
+# Atuin
+if command -v atuin >/dev/null 2>&1; then
+    eval "$(atuin init zsh)"
+fi
+
+# Starship
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init zsh)"
+fi
+
 # atuin shell history (ctrl-r only, not up-arrow)
 eval "$(atuin init zsh --disable-up-arrow)" 2>/dev/null
 # Keep cursor at end of line when recalling history with arrow keys.
@@ -185,3 +199,5 @@ export PATH="$HOME/.opencode/bin:$PATH"
 
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
+
+[ -f "$HOME/.config/shell/rust.sh" ] && . "$HOME/.config/shell/rust.sh"
